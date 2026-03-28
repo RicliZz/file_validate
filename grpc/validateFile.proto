@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package validator;
+
+option go_package = "github.com/RicliZz/json_parser/gen/validator";
+
+service ValidatorService {
+  rpc Validate(ValidateInput) returns (ValidateOutput);
+}
+
+enum Format {
+  FORMAT_UNSPECIFIED = 0;
+  FORMAT_JSON = 1;
+  FORMAT_YAML = 2;
+}
+
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  SEVERITY_LOW = 1;
+  SEVERITY_MEDIUM = 2;
+  SEVERITY_HIGH = 3;
+}
+
+message ValidateInput {
+  bytes config = 1;
+  Format format = 2;
+}
+
+message Finding {
+  Severity severity = 1;
+  string path = 2;
+  string message = 3;
+  string recommendation = 4;
+}
+
+message ValidateOutput {
+  repeated Finding findings = 1;
+}
